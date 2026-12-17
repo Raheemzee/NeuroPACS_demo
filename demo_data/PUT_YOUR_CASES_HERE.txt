@@ -1,0 +1,10 @@
+Copy your sample BraTS case folders into this folder, one folder per study, for example:
+
+  demo_data\BraTS2021_00495\BraTS2021_00495_flair.nii.gz
+  demo_data\BraTS2021_00495\BraTS2021_00495_t1.nii.gz
+  demo_data\BraTS2021_00495\BraTS2021_00495_t1ce.nii.gz
+  demo_data\BraTS2021_00495\BraTS2021_00495_t2.nii.gz
+  demo_data\BraTS2021_00495\BraTS2021_00495_seg.nii.gz   (optional, shows the tumor)
+
+Use research data only (such as BraTS). Never put real patient scans here: this folder goes
+to GitHub and to the online demo server.

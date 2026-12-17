@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>NeuroMPR PACS: about the online demo</title>
+<style>
+  :root{ --bg:#08090c; --panel:#101319; --line:#2a3040; --text:#cdd5e0; --dim:#8a92a2; --faint:#545b6b;
+         --amber:#ffb000; --cyan:#39d8ff; --green:#6bcb77; --danger:#ff7b7b;
+         --mono:'Roboto Mono','SFMono-Regular',Consolas,monospace; --sans:'Inter',-apple-system,'Segoe UI',sans-serif; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;}
+  main{max-width:760px;margin:0 auto;padding:32px 18px 60px;}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:14px;letter-spacing:3px;color:var(--amber);font-weight:700;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);}
+  h1{font-size:22px;margin:14px 0 4px;font-weight:650;}
+  .lead{color:var(--dim);margin:0 0 22px;}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;}
+  h2{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;}
+  h2.ok{color:var(--green);} h2.off{color:var(--danger);} h2.info{color:var(--cyan);}
+  ul{margin:0;padding-left:20px;} li{margin:3px 0;}
+  .small{font-size:12.5px;color:var(--dim);}
+  a{color:var(--cyan);}
+  .back{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:12px;}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><span class="dot"></span>NEUROMPR PACS</div>
+  <h1>About this online demo</h1>
+  <p class="lead" id="lead">A hosted trial of the NeuroMPR mini PACS for brain-tumor MRI, using sample research scans.</p>
+
+  <section>
+    <h2 class="ok">What you can try</h2>
+    <ul>
+      <li><b>Worklist:</b> search, filters, sorting, priority, reading status, assignment, flags, a patient's earlier scans.</li>
+      <li><b>Viewer:</b> axial / sagittal / coronal views (each with fullscreen and its own tumor on/off), window/level, tumor segmentation and volumes.</li>
+      <li><b>Measurements:</b> length, curved length, bidirectional, length ratio, angle, Cobb angle, midline shift, circle / ellipse / rectangle / polygon ROI (area, mean, SD, min, max), probe, and automatic tumor diameters. Length, curve and angle also work in the 3D view.</li>
+      <li><b>Annotations:</b> arrows, text, freehand drawing and numbered pins, with color, text size and line width. Arrows, text and pins can also be placed in the 3D view, and what is drawn on the slices shows there too. Everything can be moved, relabeled, copied to other slices and undone; right-click an item for its menu, press ? for all shortcuts. All of it is saved with the study and added to the report.</li>
+      <li><b>Extraction:</b> the tumor or any ROI you draw, as volume, shape, intensity and texture features, mask, cropped scans, 3D surface (STL), tables (CSV) and key images.</li>
+      <li><b>3D:</b> volume rendering, atlas-fitted scalp and skull (on/off and transparency), cut-away plane, crop, panorama capture.</li>
+      <li><b>Reports:</b> draft, signed preliminary, signed final (locked) and addenda, with every version kept.</li>
+      <li><b>Administration</b> (admin account): users and roles, audit log, system status.</li>
+      <li><b>Import:</b> small NIfTI or DICOM test files (anonymised or synthetic only).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="off">Turned off in the demo (they work in the installed version)</h2>
+    <ul>
+      <li><b>DICOM networking:</b> receiving studies from scanners, query/retrieve, sending to other PACS. The demo host only carries web traffic.</li>
+      <li><b>Annotations for other PACS:</b> measurements and drawings as DICOM presentation states and structured reports.</li>
+      <li><b>Whole-study export</b> (NIfTI, DICOM, anonymised DICOM). Downloads from the viewer's Extract window do work here.</li>
+      <li>Deleting studies, adding server folders, and changing the demo accounts.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="info">Demo compared with the installed version</h2>
+    <ul>
+      <li>The demo runs on a shared cloud server. The installed version runs on your own computers, so scans stay inside your hospital and it responds faster.</li>
+      <li>The demo holds sample research cases. The installed version archives your own studies permanently, with backups.</li>
+      <li>Please don't upload real patient data to this demo.</li>
+    </ul>
+    <p class="small" id="contactLine"></p>
+  </section>
+
+  <section>
+    <h2 class="info">Data and credits</h2>
+    <p class="small">Sample scans: Brain Tumor Segmentation (BraTS) challenge data.<br>
+      Menze BH et al. The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS). IEEE Trans Med Imaging 2015;34(10):1993-2024.<br>
+      Bakas S et al. Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features. Sci Data 2017;4:170117.<br>
+      Baid U et al. The RSNA-ASNR-MICCAI BraTS 2021 Benchmark on Brain Tumor Segmentation and Radiogenomic Classification. arXiv:2107.02314.</p>
+    <p class="small">Scalp and skull: fitted from the Clinical Toolbox head CT template, Rorden C et al. NeuroImage 2012;61(4):957-965 (BSD-2 licence). 3D rendering: niivue (BSD-2 licence).</p>
+    <p class="small">Research and teaching software. Not a medical device and not for clinical diagnosis.</p>
+  </section>
+  <a class="back" href="/">← Back to the PACS</a>
+</main>
+<script>
+fetch("/api/me").then(r=>r.json()).then(j=>{
+  const d = j.demo || {};
+  const parts = [];
+  if (d.expires) parts.push(d.expired ? `This demo ended on ${d.expires}.` : `This demo is available until ${d.expires}.`);
+  if (d.contact) parts.push(`Questions, pricing or the installed version: ${d.contact}`);
+  document.getElementById("contactLine").textContent = parts.join(" ");
+}).catch(()=>{});
+</script>
+</body>
+</html>

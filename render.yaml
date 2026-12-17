@@ -1,0 +1,41 @@
+# Render Blueprint for the NeuroMPR PACS online demo (see DEMO_GUIDE.md).
+# 1 CPU / 2 GB RAM in Frankfurt (closest Render region to North Africa), plus a 1 GB disk so the
+# client's reports and measurements survive restarts.
+services:
+  - type: web
+    name: neurompr-pacs-demo
+    runtime: python
+    region: frankfurt
+    plan: 1c-2g
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    disk:
+      name: pacs-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION          # the version the demo was tested with
+        value: "3.13.16"
+      - key: NEUROMPR_DEMO
+        value: "1"
+      - key: NEUROMPR_HOST
+        value: 0.0.0.0
+      - key: NEUROMPR_BEHIND_PROXY
+        value: "1"
+      - key: NEUROMPR_SECURE_COOKIES
+        value: "1"
+      - key: NEUROMPR_DATA_DIR
+        value: /var/data/pacs_data
+      - key: NEUROMPR_DATASET_ROOTS
+        value: demo_data
+      # You are asked for these three when you create the Blueprint:
+      # NEUROMPR_DEMO_USERS    username:password:role:Full name  (several separated by ;)
+      # NEUROMPR_DEMO_EXPIRES  last day the demo works, YYYY-MM-DD
+      # NEUROMPR_DEMO_CONTACT  your email, shown on the demo banner
+      - key: NEUROMPR_DEMO_USERS
+        sync: false
+      - key: NEUROMPR_DEMO_EXPIRES
+        sync: false
+      - key: NEUROMPR_DEMO_CONTACT
+        sync: false

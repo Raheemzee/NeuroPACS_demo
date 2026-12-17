@@ -1,0 +1,5 @@
+# runtime data (database, caches, reports) - never commit
+pacs_data/
+demo_test_data/
+__pycache__/
+*.pyc
